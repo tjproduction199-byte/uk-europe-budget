@@ -45,6 +45,7 @@ h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
 .big-event.event-red { background: #fcebeb; }
 .big-event.event-green { background: #e1f5ee; }
 .big-event.event-blue { background: #e6f1fb; }
+.big-event.event-purple { background: #eeedfe; }
 .big-event strong { font-weight: 500; }
 .big-event .amt { font-weight: 500; white-space: nowrap; }
 .big-event .amt.out { color: #993c1d; }
@@ -65,13 +66,27 @@ h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
 .link-cat-icon.jobs { background: #eeedfe; }
 .link-cat-icon.travel { background: #fbeaf0; }
 .link-cat-icon.flights { background: #e6f1fb; }
-.link-cat-name { font-size: 15px; font-weight: 500; }
-.link-row { padding: 10px 0; border-bottom: 0.5px solid #f0f0ee; }
+.link-cat-icon.shop-tech { background: #e6f1fb; }
+.link-cat-icon.shop-gear { background: #faeeda; }
+.link-cat-icon.shop-camp { background: #e1f5ee; }
+.link-cat-icon.shop-bike { background: #fcebeb; }
+.link-cat-icon.shop-lug { background: #fbeaf0; }
+.link-cat-name { font-size: 15px; font-weight: 500; flex: 1; }
+.link-cat-total { font-size: 14px; font-weight: 500; color: #1F4E79; font-variant-numeric: tabular-nums; }
+.link-row { padding: 10px 0; border-bottom: 0.5px solid #f0f0ee; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .link-row:last-child { border-bottom: none; }
+.link-row-main { flex: 1; }
+.link-row-price { font-weight: 500; font-variant-numeric: tabular-nums; color: #993c1d; min-width: 60px; text-align: right; font-size: 14px; }
 .link-row a { color: #1F4E79; text-decoration: none; font-size: 14px; font-weight: 500; }
 .link-row a:hover { text-decoration: underline; }
 .link-desc { font-size: 12px; color: #888; margin-top: 3px; }
 .link-note { font-size: 11px; color: #791f1f; margin-top: 6px; background: #fcebeb; padding: 4px 8px; border-radius: 4px; display: inline-block; }
+.shop-summary { background: #faeeda; border: 1px solid #f0c97e; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+.shop-summary-title { font-size: 14px; font-weight: 500; color: #633806; margin-bottom: 8px; }
+.shop-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.shop-summary-stat { background: white; border-radius: 8px; padding: 10px; }
+.shop-summary-label { font-size: 11px; color: #888; }
+.shop-summary-value { font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -83,6 +98,7 @@ h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
   <button class="tab active" data-tab="phase1">Phase 1 — Saving in Aus</button>
   <button class="tab" data-tab="phase2">Phase 2 — UK working</button>
   <button class="tab" data-tab="phase3">Phase 3 — The trip</button>
+  <button class="tab" data-tab="shopping">🛒 Shopping list</button>
   <button class="tab" data-tab="links">🔗 Important links</button>
 </div>
 
@@ -157,13 +173,13 @@ h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
 
 <div class="tab-content" id="phase2">
 <div class="phase-intro">
-  <strong>The 19-week working window.</strong> Rent-free at Nan's, £550/week net income (conservative — IT helpdesk + some O2/SAE side), £150/week living. <strong>Net +£400/week saved</strong>. The big February dip is buying the Norden 901 (an asset, not a loss). March is heavy with race entry, insurance, and breakdown cover. You leave with £26,169.
+  <strong>The 19-week working window.</strong> Rent-free at Nan's, £550/week net income (conservative — IT helpdesk + some O2/SAE side), £150/week living. <strong>Net +£400/week saved</strong>. The big February dip is buying the Norden 901 (an asset, not a loss). March is heavy with race entry, insurance, and breakdown cover. <strong>Shopping budget A$7,000 (£3,640) is deducted at the end.</strong>
 </div>
 <div class="summary"><div class="summary-grid">
   <div class="stat"><div class="stat-label">Landing in UK</div><div class="stat-value">£35,469</div></div>
-  <div class="stat"><div class="stat-label">Leaving for trip</div><div class="stat-value">£26,169</div></div>
-  <div class="stat"><div class="stat-label">Net change</div><div class="stat-value" style="color:#993c1d;">−£9,300</div></div>
-  <div class="stat"><div class="stat-label">Weeks in UK</div><div class="stat-value">19</div></div>
+  <div class="stat"><div class="stat-label">Leaving for trip</div><div class="stat-value">£22,529</div></div>
+  <div class="stat"><div class="stat-label">Net change</div><div class="stat-value" style="color:#993c1d;">−£12,940</div></div>
+  <div class="stat"><div class="stat-label">Shopping budget</div><div class="stat-value" style="color:#993c1d;">−£3,640</div></div>
 </div></div>
 <div class="month">
   <div class="month-head"><span class="month-name">December 2026 — landing</span><span class="month-total">£34,819</span></div>
@@ -198,20 +214,21 @@ h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
   <div class="row"><span class="date">Mon 29</span><span class="event">Working — final bike prep, gear sorted</span><div class="cost-split"><span class="pill in">+£400</span><span class="pill extra">£150</span></div><span class="balance">£26,019</span></div>
 </div>
 <div class="month final">
-  <div class="month-head"><span class="month-name">April 2027 — leave UK ✈️</span><span class="month-total" style="color:#0f6e56;">£26,169</span></div>
+  <div class="month-head"><span class="month-name">April 2027 — leave UK ✈️</span><span class="month-total" style="color:#0f6e56;">£22,529</span></div>
   <div class="row"><span class="date">Mon 5</span><span class="event">Last week of work, pack the bike</span><div class="cost-split"><span class="pill in">+£400</span></div><span class="balance">£26,419</span></div>
   <div class="big-event event-blue"><span><strong>Mon 12</strong> — Channel crossing → France 🛳️</span><span class="amt out">−£250</span></div>
-  <div class="final-total">Phase 2 done: £26,169 leaving UK (≈ $50,325 AUD)</div>
+  <div class="big-event event-purple"><span><strong>Spread Jan–Apr</strong> — Gear & shopping (A$7,000 budget)</span><span class="amt out">−£3,640</span></div>
+  <div class="final-total">Phase 2 done: £22,529 leaving UK (≈ A$43,325)</div>
 </div>
 </div>
 
 <div class="tab-content" id="phase3">
 <div class="phase-intro">
-  <strong>25 weeks on the road.</strong> Weekly costs by region (camping 30% / hostel 70%, £15/day food, no drinking). Big weeks: Erzberg spectating, Romaniacs race week (£1,350 all-in), mid-trip bike service, Nordkapp. <strong>Trip spend ~£10,500.</strong> Return to UK with £15,674, then bike sale brings it back to £22,674.
+  <strong>25 weeks on the road.</strong> Weekly costs by region (camping 30% / hostel 70%, £15/day food, no drinking). Big weeks: Erzberg spectating, Romaniacs race week (£1,350 all-in), mid-trip bike service, Nordkapp. <strong>Trip spend ~£10,500.</strong> Return to UK with £12,034, then bike sale brings it back to £19,034.
 </div>
 <div class="summary"><div class="summary-grid">
-  <div class="stat"><div class="stat-label">Leaving UK</div><div class="stat-value">£26,169</div></div>
-  <div class="stat"><div class="stat-label">Returning UK</div><div class="stat-value">£15,674</div></div>
+  <div class="stat"><div class="stat-label">Leaving UK</div><div class="stat-value">£22,529</div></div>
+  <div class="stat"><div class="stat-label">Returning UK</div><div class="stat-value">£12,034</div></div>
   <div class="stat"><div class="stat-label">Trip spend</div><div class="stat-value" style="color:#993c1d;">−£10,495</div></div>
   <div class="stat"><div class="stat-label">Avg per week</div><div class="stat-value">£420</div></div>
 </div></div>
@@ -221,320 +238,270 @@ h1 { font-size: 24px; font-weight: 500; margin-bottom: 6px; }
   <div class="legend-item"><span class="legend-swatch" style="background:#5dcaa5;"></span>Treats / activities</div>
 </div>
 <div class="month">
-  <div class="month-head"><span class="month-name">April 2027 — Channel & Alps</span><span class="month-total">£24,944</span></div>
-  <div class="row"><span class="date">Mon 12</span><span class="event">Channel crossing → France</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£50</span></div><span class="balance">£25,739</span></div>
-  <div class="row"><span class="date">Mon 19</span><span class="event">France → Switzerland</span><div class="cost-split"><span class="pill living">£380</span></div><span class="balance">£25,359</span></div>
-  <div class="row"><span class="date">Mon 26</span><span class="event">Swiss Alps (vignette)</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£35</span></div><span class="balance">£24,944</span></div>
+  <div class="month-head"><span class="month-name">April 2027 — Channel & Alps</span><span class="month-total">£21,304</span></div>
+  <div class="row"><span class="date">Mon 12</span><span class="event">Channel crossing → France</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£50</span></div><span class="balance">£22,099</span></div>
+  <div class="row"><span class="date">Mon 19</span><span class="event">France → Switzerland</span><div class="cost-split"><span class="pill living">£380</span></div><span class="balance">£21,719</span></div>
+  <div class="row"><span class="date">Mon 26</span><span class="event">Swiss Alps (vignette)</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£35</span></div><span class="balance">£21,304</span></div>
 </div>
 <div class="month">
-  <div class="month-head"><span class="month-name">May 2027 — Alps + Tirol</span><span class="month-total">£23,074</span></div>
-  <div class="row"><span class="date">Mon 3</span><span class="event">Swiss Alps</span><div class="cost-split"><span class="pill living">£380</span></div><span class="balance">£24,564</span></div>
-  <div class="row"><span class="date">Mon 10</span><span class="event">Swiss Alps</span><div class="cost-split"><span class="pill living">£380</span></div><span class="balance">£24,184</span></div>
-  <div class="row"><span class="date">Mon 17</span><span class="event">Switzerland → Italy → Austria</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£10</span></div><span class="balance">£23,794</span></div>
-  <div class="row"><span class="date">Mon 24</span><span class="event">Austrian Tirol, pre-Erzberg</span><div class="cost-split"><span class="pill living">£360</span></div><span class="balance">£23,434</span></div>
-  <div class="row"><span class="date">Mon 31</span><span class="event">Approach Eisenerz</span><div class="cost-split"><span class="pill living">£360</span></div><span class="balance">£23,074</span></div>
+  <div class="month-head"><span class="month-name">May 2027 — Alps + Tirol</span><span class="month-total">£19,434</span></div>
+  <div class="row"><span class="date">Mon 3</span><span class="event">Swiss Alps</span><div class="cost-split"><span class="pill living">£380</span></div><span class="balance">£20,924</span></div>
+  <div class="row"><span class="date">Mon 10</span><span class="event">Swiss Alps</span><div class="cost-split"><span class="pill living">£380</span></div><span class="balance">£20,544</span></div>
+  <div class="row"><span class="date">Mon 17</span><span class="event">Switzerland → Italy → Austria</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£10</span></div><span class="balance">£20,154</span></div>
+  <div class="row"><span class="date">Mon 24</span><span class="event">Austrian Tirol, pre-Erzberg</span><div class="cost-split"><span class="pill living">£360</span></div><span class="balance">£19,794</span></div>
+  <div class="row"><span class="date">Mon 31</span><span class="event">Approach Eisenerz</span><div class="cost-split"><span class="pill living">£360</span></div><span class="balance">£19,434</span></div>
 </div>
 <div class="month featured">
-  <div class="month-head"><span class="month-name">June 2027 — Erzberg + Croatia</span><span class="month-total">£21,779</span></div>
+  <div class="month-head"><span class="month-name">June 2027 — Erzberg + Croatia</span><span class="month-total">£18,139</span></div>
   <div class="big-event event-amber"><span><strong>Mon 7</strong> — ERZBERG WEEK 🏁 (event entry, dinners with riders)</span><span class="amt out">£440</span></div>
-  <div class="row"><span class="date">Mon 14</span><span class="event">Austria → Slovenia → Croatia (vignette)</span><div class="cost-split"><span class="pill living">£320</span><span class="pill extra">£15</span></div><span class="balance">£22,299</span></div>
-  <div class="row"><span class="date">Mon 21</span><span class="event">Croatia coast 🌊</span><div class="cost-split"><span class="pill living">£260</span></div><span class="balance">£22,039</span></div>
-  <div class="row"><span class="date">Mon 28</span><span class="event">Croatia</span><div class="cost-split"><span class="pill living">£260</span></div><span class="balance">£21,779</span></div>
+  <div class="row"><span class="date">Mon 14</span><span class="event">Austria → Slovenia → Croatia (vignette)</span><div class="cost-split"><span class="pill living">£320</span><span class="pill extra">£15</span></div><span class="balance">£18,659</span></div>
+  <div class="row"><span class="date">Mon 21</span><span class="event">Croatia coast 🌊</span><div class="cost-split"><span class="pill living">£260</span></div><span class="balance">£18,399</span></div>
+  <div class="row"><span class="date">Mon 28</span><span class="event">Croatia</span><div class="cost-split"><span class="pill living">£260</span></div><span class="balance">£18,139</span></div>
 </div>
 <div class="month featured">
-  <div class="month-head"><span class="month-name">July 2027 — Croatia → Romaniacs 🏆</span><span class="month-total">£19,559</span></div>
-  <div class="row"><span class="date">Mon 5</span><span class="event">Croatia</span><div class="cost-split"><span class="pill living">£260</span></div><span class="balance">£21,519</span></div>
-  <div class="row"><span class="date">Mon 12</span><span class="event">Croatia — boat day / activity 🚤</span><div class="cost-split"><span class="pill living">£280</span><span class="pill treat">£50</span></div><span class="balance">£21,189</span></div>
-  <div class="row"><span class="date">Mon 19</span><span class="event">Croatia → Sibiu, Romania</span><div class="cost-split"><span class="pill living">£280</span></div><span class="balance">£20,909</span></div>
+  <div class="month-head"><span class="month-name">July 2027 — Croatia → Romaniacs 🏆</span><span class="month-total">£15,919</span></div>
+  <div class="row"><span class="date">Mon 5</span><span class="event">Croatia</span><div class="cost-split"><span class="pill living">£260</span></div><span class="balance">£17,879</span></div>
+  <div class="row"><span class="date">Mon 12</span><span class="event">Croatia — boat day / activity 🚤</span><div class="cost-split"><span class="pill living">£280</span><span class="pill treat">£50</span></div><span class="balance">£17,549</span></div>
+  <div class="row"><span class="date">Mon 19</span><span class="event">Croatia → Sibiu, Romania</span><div class="cost-split"><span class="pill living">£280</span></div><span class="balance">£17,269</span></div>
   <div class="big-event event-red">
     <span><strong>Mon 26</strong> — ROMANIACS RACE WEEK 🏆</span><span class="amt out">£1,350</span>
     <span class="detail">Accom pkg £400 · Tyres £300 · Bike prep £150 · Food/recovery £100 · Living £350 · Dinners £50</span>
   </div>
 </div>
 <div class="month">
-  <div class="month-head"><span class="month-name">August 2027 — service + push north</span><span class="month-total">£18,079</span></div>
+  <div class="month-head"><span class="month-name">August 2027 — service + push north</span><span class="month-total">£14,439</span></div>
   <div class="big-event event-amber"><span><strong>Mon 2</strong> — Bike service Sibiu (mid-trip oil/filters/chain)</span><span class="amt out">£480</span></div>
-  <div class="row"><span class="date">Mon 9</span><span class="event">Romania → Hungary → Poland</span><div class="cost-split"><span class="pill living">£280</span></div><span class="balance">£18,799</span></div>
-  <div class="row"><span class="date">Mon 16</span><span class="event">Poland → Baltics → Finland</span><div class="cost-split"><span class="pill living">£300</span></div><span class="balance">£18,499</span></div>
-  <div class="row"><span class="date">Mon 23</span><span class="event">Finland → northern Norway</span><div class="cost-split"><span class="pill living">£420</span></div><span class="balance">£18,079</span></div>
+  <div class="row"><span class="date">Mon 9</span><span class="event">Romania → Hungary → Poland</span><div class="cost-split"><span class="pill living">£280</span></div><span class="balance">£15,159</span></div>
+  <div class="row"><span class="date">Mon 16</span><span class="event">Poland → Baltics → Finland</span><div class="cost-split"><span class="pill living">£300</span></div><span class="balance">£14,859</span></div>
+  <div class="row"><span class="date">Mon 23</span><span class="event">Finland → northern Norway</span><div class="cost-split"><span class="pill living">£420</span></div><span class="balance">£14,439</span></div>
 </div>
 <div class="month featured">
-  <div class="month-head"><span class="month-name">September 2027 — Arctic → home leg</span><span class="month-total">£16,104</span></div>
+  <div class="month-head"><span class="month-name">September 2027 — Arctic → home leg</span><span class="month-total">£12,464</span></div>
   <div class="big-event event-amber"><span><strong>Mon 30 Aug</strong> — NORDKAPP 🌅 (Norway fuel/food premium)</span><span class="amt out">£520</span></div>
-  <div class="row"><span class="date">Mon 6</span><span class="event">Lofoten Islands 🏔️ (inter-island ferry)</span><div class="cost-split"><span class="pill living">£500</span><span class="pill treat">£60</span></div><span class="balance">£16,999</span></div>
-  <div class="row"><span class="date">Mon 13</span><span class="event">Norway → Sweden (wild camp = free)</span><div class="cost-split"><span class="pill living">£430</span></div><span class="balance">£16,569</span></div>
-  <div class="row"><span class="date">Mon 20</span><span class="event">Sweden → Denmark (Øresund Bridge)</span><div class="cost-split"><span class="pill living">£400</span><span class="pill extra">£65</span></div><span class="balance">£16,104</span></div>
+  <div class="row"><span class="date">Mon 6</span><span class="event">Lofoten Islands 🏔️ (inter-island ferry)</span><div class="cost-split"><span class="pill living">£500</span><span class="pill treat">£60</span></div><span class="balance">£13,359</span></div>
+  <div class="row"><span class="date">Mon 13</span><span class="event">Norway → Sweden (wild camp = free)</span><div class="cost-split"><span class="pill living">£430</span></div><span class="balance">£12,929</span></div>
+  <div class="row"><span class="date">Mon 20</span><span class="event">Sweden → Denmark (Øresund Bridge)</span><div class="cost-split"><span class="pill living">£400</span><span class="pill extra">£65</span></div><span class="balance">£12,464</span></div>
 </div>
 <div class="month final">
-  <div class="month-head"><span class="month-name">October 2027 — back at Nan's 🇬🇧</span><span class="month-total" style="color:#0f6e56;">£22,674</span></div>
-  <div class="row"><span class="date">Mon 27 Sep</span><span class="event">Germany → France → Channel → UK</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£50</span></div><span class="balance">£15,674</span></div>
+  <div class="month-head"><span class="month-name">October 2027 — back at Nan's 🇬🇧</span><span class="month-total" style="color:#0f6e56;">£19,034</span></div>
+  <div class="row"><span class="date">Mon 27 Sep</span><span class="event">Germany → France → Channel → UK</span><div class="cost-split"><span class="pill living">£380</span><span class="pill extra">£50</span></div><span class="balance">£12,034</span></div>
   <div class="big-event event-green"><span><strong>~Mon 4</strong> — Home. List UK Norden for sale (~£7,000 realistic)</span><span class="amt in">+£7,000</span></div>
-  <div class="final-total">Final: £22,674 (~$43,600 AUD) — open-ended from here</div>
+  <div class="final-total">Final: £19,034 (~A$36,604) — open-ended from here</div>
 </div>
 <div class="warning">
   <div class="warning-title">⚠️ Emergency contingency note</div>
   <div class="warning-body">
-    Of the £15,674 you finish the trip with (before bike sale), mentally ring-fence £1,500 as untouchable emergency money during the trip. For: crashed/dropped bike repair, hospital, emergency flight, or rescue from a sketchy situation. If untouched at the end = bonus. If used = you'll be glad it was there.
+    Of the £12,034 you finish the trip with (before bike sale), mentally ring-fence £1,500 as untouchable emergency money during the trip. For: crashed/dropped bike repair, hospital, emergency flight, or rescue from a sketchy situation. If untouched at the end = bonus. If used = you'll be glad it was there.
   </div>
 </div>
 </div>
 
-<!-- LINKS TAB -->
-<div class="tab-content" id="links">
-
+<div class="tab-content" id="shopping">
 <div class="phase-intro">
-  <strong>Every important link, organised by category.</strong> Bookmark this page. URLs verified May 2026 — if anything 404s, Google the org name.
+  <strong>The buy-in-UK shopping list.</strong> All gear purchased after you arrive in December 2026 (so deducted from your Phase 2 UK savings, not your Aus war chest). Categorised, with links and prices. Add items as you decide.
 </div>
 
-<div class="link-cat">
-  <div class="link-cat-head">
-    <div class="link-cat-icon visa">🛂</div>
-    <div class="link-cat-name">Visas & immigration</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.gov.uk/youth-mobility" target="_blank">UK Youth Mobility Scheme — gov.uk</a>
-    <div class="link-desc">Official visa info, eligibility, fees, IHS rates</div>
-  </div>
-  <div class="link-row">
-    <a href="https://visa.vfsglobal.com/aus/en/gbr" target="_blank">VFS Global Australia — UK biometrics</a>
-    <div class="link-desc">Book biometrics appointment after online application (Sydney centre)</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.gov.uk/government/publications/uk-visa-fees" target="_blank">Current UK visa fees</a>
-    <div class="link-desc">Check pricing before applying (rates change)</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.schengenvisainfo.com/visa-calculator/" target="_blank">Schengen 90/180 day calculator</a>
-    <div class="link-desc">Track your tourist days during the European trip</div>
-    <div class="link-note">Install on phone before trip — critical for the Europe portion</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.passports.gov.au/" target="_blank">Australian Passport Office</a>
-    <div class="link-desc">Renew if expires before mid-2028</div>
+<div class="shop-summary">
+  <div class="shop-summary-title">📊 Shopping budget</div>
+  <div class="shop-summary-grid">
+    <div class="shop-summary-stat">
+      <div class="shop-summary-label">Total budget</div>
+      <div class="shop-summary-value">A$7,000 / £3,640</div>
+    </div>
+    <div class="shop-summary-stat">
+      <div class="shop-summary-label">Allocated so far</div>
+      <div class="shop-summary-value" style="color:#993c1d;">£1,975</div>
+    </div>
+    <div class="shop-summary-stat">
+      <div class="shop-summary-label">Remaining</div>
+      <div class="shop-summary-value" style="color:#0f6e56;">£1,665</div>
+    </div>
   </div>
 </div>
 
 <div class="link-cat">
   <div class="link-cat-head">
-    <div class="link-cat-icon race">🏆</div>
-    <div class="link-cat-name">Red Bull events</div>
+    <div class="link-cat-icon shop-tech">📱</div>
+    <div class="link-cat-name">Tech & comms</div>
+    <div class="link-cat-total">£520</div>
   </div>
   <div class="link-row">
-    <a href="https://redbullromaniacs.com/" target="_blank">Red Bull Romaniacs official</a>
-    <div class="link-desc">Registration, rules, schedule, accommodation packages</div>
-    <div class="link-note">Set Sept 28, 2026 alarm — registration likely opens Oct 1, 2026</div>
+    <div class="link-row-main">
+      <a href="https://cardosystems.com/products/packtalk-edge" target="_blank">Cardo Packtalk Edge (single)</a>
+      <div class="link-desc">Helmet intercom with JBL audio, mesh comms up to 15 riders, IP67 waterproof.</div>
+    </div>
+    <div class="link-row-price">£280</div>
   </div>
   <div class="link-row">
-    <a href="https://www.erzbergrodeo.com/" target="_blank">Red Bull Erzbergrodeo</a>
-    <div class="link-desc">Spectating info, event dates, location (Eisenerz, Austria)</div>
+    <div class="link-row-main">
+      <a href="https://store.sirui.com/products/sirui-super-lighweight-carbon-fiber-tripod-traveler-x" target="_blank">SIRUI Traveler X Carbon Fiber Tripod</a>
+      <div class="link-desc">Ultra-compact, 0.95kg carbon fiber travel tripod with one-twist-lock 5-section legs.</div>
+    </div>
+    <div class="link-row-price">£240</div>
   </div>
 </div>
 
 <div class="link-cat">
   <div class="link-cat-head">
-    <div class="link-cat-icon bike">🏍️</div>
-    <div class="link-cat-name">UK motorcycle market</div>
+    <div class="link-cat-icon shop-gear">🧥</div>
+    <div class="link-cat-name">Riding gear</div>
+    <div class="link-cat-total">£795</div>
   </div>
   <div class="link-row">
-    <a href="https://www.autotrader.co.uk/bikes" target="_blank">AutoTrader Bikes UK</a>
-    <div class="link-desc">Main UK secondhand bike marketplace — start watching weekly in August 2026</div>
+    <div class="link-row-main">
+      <a href="https://www.alpinestars.com/products/supertech-absolute-vision-corp-goggles-black-red" target="_blank">Alpinestars Supertech Absolute Vision Corp Goggles</a>
+      <div class="link-desc">Premium motocross/enduro goggles with Absolute Vision lens, Roll-Off compatible.</div>
+    </div>
+    <div class="link-row-price">£130</div>
   </div>
   <div class="link-row">
-    <a href="https://www.mcn.co.uk/bikes-for-sale/" target="_blank">MCN Bikes for Sale</a>
-    <div class="link-desc">Second main UK marketplace</div>
+    <div class="link-row-main">
+      <a href="https://www.adventuremoto.com.au/p/Leatt-3DF-6.0-Padded-Impact-Pants/L5019000370-c" target="_blank">Leatt 3DF 6.0 Padded Impact Pants</a>
+      <div class="link-desc">Full-length impact pants — hip, upper hip, thigh, and removable coccyx protection. CE certified.</div>
+    </div>
+    <div class="link-row-price">£125</div>
   </div>
   <div class="link-row">
-    <a href="https://www.ebay.co.uk/b/Motorcycles/6024" target="_blank">eBay UK Motors</a>
-    <div class="link-desc">Strong for private listings</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.advrider.com/" target="_blank">ADVrider Forum</a>
-    <div class="link-desc">Niche, well-prepped bikes from owners who know what they have</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.husqvarna-motorcycles.com/en-gb/" target="_blank">Husqvarna UK</a>
-    <div class="link-desc">Find main dealers for new/nearly-new with warranty</div>
+    <div class="link-row-main">
+      <a href="https://moskomoto.com/products/rak-pullover" target="_blank">Mosko Moto Rak Pullover Jacket</a>
+      <div class="link-desc">Waterproof eVent shell, anorak-style pullover. Designed for use OVER body armour — not a standalone armoured jacket.</div>
+      <div class="link-note">Needs separate armour underneath for impact protection</div>
+    </div>
+    <div class="link-row-price">£540</div>
   </div>
 </div>
 
 <div class="link-cat">
   <div class="link-cat-head">
-    <div class="link-cat-icon insurance">🛡️</div>
-    <div class="link-cat-name">Insurance (bike + travel)</div>
+    <div class="link-cat-icon shop-camp">⛺</div>
+    <div class="link-cat-name">Camping & sleep</div>
+    <div class="link-cat-total">—</div>
+  </div>
+  <div style="font-size: 12px; color: #888; padding: 8px 0;">Tent · sleeping bag · mat · cookset · stove · headtorch</div>
+</div>
+
+<div class="link-cat">
+  <div class="link-cat-head">
+    <div class="link-cat-icon shop-bike">🔧</div>
+    <div class="link-cat-name">Tools & bike spares</div>
+    <div class="link-cat-total">£385</div>
   </div>
   <div class="link-row">
-    <a href="https://www.bennetts.co.uk/" target="_blank">Bennetts — motorcycle insurance</a>
-    <div class="link-desc">Well-known for adventure riders, Europe-wide policies</div>
+    <div class="link-row-main">
+      <a href="https://moskomoto.com/products/first-aid-kit" target="_blank">Mosko Moto First Aid Kit (full)</a>
+      <div class="link-desc">4L dry bag with sewn organizer + full contents from My Medic (bandages, tourniquet, splint, trauma shears, meds).</div>
+    </div>
+    <div class="link-row-price">£175</div>
   </div>
   <div class="link-row">
-    <a href="https://www.carolenash.com/" target="_blank">Carole Nash</a>
-    <div class="link-desc">Specialist motorcycle, good with overseas riders</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.bikesure.co.uk/" target="_blank">Bikesure</a>
-    <div class="link-desc">Flexible niche underwriter</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.devittinsurance.com/" target="_blank">Devitt</a>
-    <div class="link-desc">Competitive pricing on motorcycle policies</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.rac.co.uk/breakdown-cover/european-breakdown-cover" target="_blank">RAC European Breakdown</a>
-    <div class="link-desc">Annual European cover for motorcycles</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.theaa.com/breakdown-cover/european-breakdown-cover" target="_blank">AA European Breakdown</a>
-    <div class="link-desc">Alternative to RAC — get quotes from both</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.dogtag.co.uk/" target="_blank">Dogtag — adventure travel insurance</a>
-    <div class="link-desc">Specialist motorcycle travel insurance, covers events with Extreme tier</div>
-    <div class="link-note">Confirm Romaniacs coverage in writing before paying</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.campbellirvineinsurance.com/" target="_blank">Campbell Irvine</a>
-    <div class="link-desc">Premium adventure insurer</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.truetraveller.com/" target="_blank">True Traveller</a>
-    <div class="link-desc">Covers motorcycles with right add-on</div>
-  </div>
-  <div class="link-row">
-    <a href="https://services.nhsbsa.nhs.uk/cra/start" target="_blank">GHIC — apply (NHS BSA)</a>
-    <div class="link-desc">Free emergency healthcare card for EU — apply from UK before trip</div>
+    <div class="link-row-main">
+      <a href="https://moskomoto.com/collections/accessories/products/fatty-tool-roll-v2-0" target="_blank">Mosko Moto Fatty Tool Roll V2.0 + ADV Toolkit</a>
+      <div class="link-desc">Tool roll with rain cover plus CruzTOOLS-curated ADV toolkit (lifetime warranty).</div>
+    </div>
+    <div class="link-row-price">£210</div>
   </div>
 </div>
 
 <div class="link-cat">
   <div class="link-cat-head">
-    <div class="link-cat-icon bank">💷</div>
-    <div class="link-cat-name">Banking & money</div>
+    <div class="link-cat-icon shop-lug">🎒</div>
+    <div class="link-cat-name">Luggage</div>
+    <div class="link-cat-total">£275</div>
   </div>
   <div class="link-row">
-    <a href="https://wise.com/" target="_blank">Wise (formerly TransferWise)</a>
-    <div class="link-desc">For moving AUD ↔ GBP with low fees</div>
-  </div>
-  <div class="link-row">
-    <a href="https://monzo.com/" target="_blank">Monzo UK</a>
-    <div class="link-desc">UK bank account — apply online from Aus, card posted to Nan's</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.starlingbank.com/" target="_blank">Starling Bank UK</a>
-    <div class="link-desc">Alternative to Monzo, also fully digital</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.chase.co.uk/" target="_blank">Chase UK</a>
-    <div class="link-desc">Good interest-bearing savings once settled in UK</div>
+    <div class="link-row-main">
+      <a href="https://moskomoto.com/collections/motorcycle-tank-bags/products/nomax-tank-bag-v3-0" target="_blank">Mosko Moto Nomax Tank Bag V3.0 + Navigator pocket</a>
+      <div class="link-desc">7L tank bag with 2L hydration reservoir, converts to backpack. Fits Norden 901.</div>
+    </div>
+    <div class="link-row-price">£275</div>
   </div>
 </div>
 
-<div class="link-cat">
-  <div class="link-cat-head">
-    <div class="link-cat-icon jobs">💼</div>
-    <div class="link-cat-name">UK jobs</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.hays.co.uk/technology-jobs" target="_blank">Hays Technology</a>
-    <div class="link-desc">Biggest UK IT recruiter — register first week of January</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.reed.co.uk/jobs/technology" target="_blank">Reed Technology</a>
-    <div class="link-desc">Second main IT recruiter</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.experis.co.uk/" target="_blank">Experis (ManpowerGroup)</a>
-    <div class="link-desc">IT-focused recruitment, strong in financial services</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.computerfutures.com/en-gb/" target="_blank">Computer Futures</a>
-    <div class="link-desc">IT contracting specialist</div>
-  </div>
-  <div class="link-row">
-    <a href="https://careers.aegworldwide.com/" target="_blank">AEG Careers (operates The O2)</a>
-    <div class="link-desc">Event work at The O2, walking distance from Greenwich</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.sae.edu/gbr/" target="_blank">SAE London</a>
-    <div class="link-desc">Email campus directly in November — use alumni angle</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.gov.uk/apply-national-insurance-number" target="_blank">Apply for National Insurance Number</a>
-    <div class="link-desc">Free, do in your first week in the UK</div>
-  </div>
+</div>
+
+<div class="tab-content" id="links">
+<div class="phase-intro">
+  <strong>Every important link, organised by category.</strong> Bookmark this page.
 </div>
 
 <div class="link-cat">
-  <div class="link-cat-head">
-    <div class="link-cat-icon flights">✈️</div>
-    <div class="link-cat-name">Flights & shipping</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.google.com/travel/flights" target="_blank">Google Flights — set price alerts</a>
-    <div class="link-desc">Set SYD → LHR for early Dec 2026, watch trends</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.qatarairways.com/en-au/" target="_blank">Qatar Airways</a>
-    <div class="link-desc">Often best value SYD → LHR via Doha</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.emirates.com/au/english/" target="_blank">Emirates</a>
-    <div class="link-desc">Alternative carrier via Dubai</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.singaporeair.com/" target="_blank">Singapore Airlines</a>
-    <div class="link-desc">Premium option, sometimes good December deals</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.sevenseasworldwide.com/" target="_blank">Seven Seas Worldwide</a>
-    <div class="link-desc">Shared sea freight to UK — get quote in September</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.sendmybag.com/" target="_blank">Send My Bag</a>
-    <div class="link-desc">Alternative for smaller shipments</div>
-  </div>
+  <div class="link-cat-head"><div class="link-cat-icon visa">🛂</div><div class="link-cat-name">Visas & immigration</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.gov.uk/youth-mobility" target="_blank">UK Youth Mobility Scheme — gov.uk</a><div class="link-desc">Official visa info, eligibility, fees, IHS rates</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://visa.vfsglobal.com/aus/en/gbr" target="_blank">VFS Global Australia — UK biometrics</a><div class="link-desc">Book biometrics appointment after online application</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.gov.uk/government/publications/uk-visa-fees" target="_blank">Current UK visa fees</a><div class="link-desc">Check pricing before applying</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.schengenvisainfo.com/visa-calculator/" target="_blank">Schengen 90/180 day calculator</a><div class="link-desc">Track your tourist days during Europe trip</div><div class="link-note">Install on phone before trip</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.passports.gov.au/" target="_blank">Australian Passport Office</a><div class="link-desc">Renew if expires before mid-2028</div></div></div>
 </div>
 
 <div class="link-cat">
-  <div class="link-cat-head">
-    <div class="link-cat-icon travel">🗺️</div>
-    <div class="link-cat-name">Trip planning & on the road</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.eurotunnel.com/uk/" target="_blank">Eurotunnel Le Shuttle</a>
-    <div class="link-desc">Channel crossing UK → France (fastest, motorcycle-friendly)</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.directferries.co.uk/" target="_blank">Direct Ferries</a>
-    <div class="link-desc">Compare all UK ↔ Europe ferry options</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.windy.com/" target="_blank">Windy.com</a>
-    <div class="link-desc">Weather forecasting — critical for Alps and Norway</div>
-  </div>
-  <div class="link-row">
-    <a href="https://park4night.com/" target="_blank">Park4Night</a>
-    <div class="link-desc">Free / cheap camping spots across Europe (motorcycle-friendly)</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.ioverlander.com/" target="_blank">iOverlander</a>
-    <div class="link-desc">Crowdsourced overlanding camps, mechanics, points of interest</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.hostelworld.com/" target="_blank">Hostelworld</a>
-    <div class="link-desc">Hostel bookings across Europe</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.mynrma.com.au/membership/idp" target="_blank">NRMA — International Driving Permit</a>
-    <div class="link-desc">$39, instant issue — get in October 2026</div>
-  </div>
-  <div class="link-row">
-    <a href="https://calimoto.com/" target="_blank">Calimoto — motorcycle GPS app</a>
-    <div class="link-desc">Curated motorcycle routes, great for Alps and Croatia</div>
-  </div>
-  <div class="link-row">
-    <a href="https://www.komoot.com/" target="_blank">Komoot</a>
-    <div class="link-desc">Trail and route planning for adventure riding</div>
-  </div>
+  <div class="link-cat-head"><div class="link-cat-icon race">🏆</div><div class="link-cat-name">Red Bull events</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://redbullromaniacs.com/" target="_blank">Red Bull Romaniacs official</a><div class="link-desc">Registration, rules, schedule</div><div class="link-note">Set Sept 28, 2026 alarm — registration likely opens Oct 1, 2026</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.erzbergrodeo.com/" target="_blank">Red Bull Erzbergrodeo</a><div class="link-desc">Spectating info, event dates, Eisenerz, Austria</div></div></div>
+</div>
+
+<div class="link-cat">
+  <div class="link-cat-head"><div class="link-cat-icon bike">🏍️</div><div class="link-cat-name">UK motorcycle market</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.autotrader.co.uk/bikes" target="_blank">AutoTrader Bikes UK</a><div class="link-desc">Main UK secondhand bike marketplace — watch from August 2026</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.mcn.co.uk/bikes-for-sale/" target="_blank">MCN Bikes for Sale</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.ebay.co.uk/b/Motorcycles/6024" target="_blank">eBay UK Motors</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.advrider.com/" target="_blank">ADVrider Forum</a><div class="link-desc">Well-prepped bikes from owners who know what they have</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.husqvarna-motorcycles.com/en-gb/" target="_blank">Husqvarna UK</a><div class="link-desc">Main dealers for new/nearly-new with warranty</div></div></div>
+</div>
+
+<div class="link-cat">
+  <div class="link-cat-head"><div class="link-cat-icon insurance">🛡️</div><div class="link-cat-name">Insurance</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.bennetts.co.uk/" target="_blank">Bennetts</a><div class="link-desc">Adventure riders, Europe-wide policies</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.carolenash.com/" target="_blank">Carole Nash</a><div class="link-desc">Specialist motorcycle, good with overseas riders</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.bikesure.co.uk/" target="_blank">Bikesure</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.devittinsurance.com/" target="_blank">Devitt</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.rac.co.uk/breakdown-cover/european-breakdown-cover" target="_blank">RAC European Breakdown</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.theaa.com/breakdown-cover/european-breakdown-cover" target="_blank">AA European Breakdown</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.dogtag.co.uk/" target="_blank">Dogtag adventure travel insurance</a><div class="link-note">Confirm Romaniacs coverage in writing</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.campbellirvineinsurance.com/" target="_blank">Campbell Irvine</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.truetraveller.com/" target="_blank">True Traveller</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://services.nhsbsa.nhs.uk/cra/start" target="_blank">GHIC card — apply (NHS BSA)</a><div class="link-desc">Free, from UK before trip</div></div></div>
+</div>
+
+<div class="link-cat">
+  <div class="link-cat-head"><div class="link-cat-icon bank">💷</div><div class="link-cat-name">Banking & money</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://wise.com/" target="_blank">Wise</a><div class="link-desc">AUD ↔ GBP transfers</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://monzo.com/" target="_blank">Monzo UK</a><div class="link-desc">Apply from Aus, card posted to Nan's</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.starlingbank.com/" target="_blank">Starling Bank UK</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.chase.co.uk/" target="_blank">Chase UK</a><div class="link-desc">Interest-bearing savings</div></div></div>
+</div>
+
+<div class="link-cat">
+  <div class="link-cat-head"><div class="link-cat-icon jobs">💼</div><div class="link-cat-name">UK jobs</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.hays.co.uk/technology-jobs" target="_blank">Hays Technology</a><div class="link-desc">Register first week of January</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.reed.co.uk/jobs/technology" target="_blank">Reed Technology</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.experis.co.uk/" target="_blank">Experis</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.computerfutures.com/en-gb/" target="_blank">Computer Futures</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://careers.aegworldwide.com/" target="_blank">AEG Careers (The O2)</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.sae.edu/gbr/" target="_blank">SAE London</a><div class="link-desc">Email November — alumni angle</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.gov.uk/apply-national-insurance-number" target="_blank">National Insurance Number</a></div></div>
+</div>
+
+<div class="link-cat">
+  <div class="link-cat-head"><div class="link-cat-icon flights">✈️</div><div class="link-cat-name">Flights & shipping</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.google.com/travel/flights" target="_blank">Google Flights price alerts</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.qatarairways.com/en-au/" target="_blank">Qatar Airways</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.emirates.com/au/english/" target="_blank">Emirates</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.singaporeair.com/" target="_blank">Singapore Airlines</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.sevenseasworldwide.com/" target="_blank">Seven Seas Worldwide</a><div class="link-desc">Shared sea freight to UK</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.sendmybag.com/" target="_blank">Send My Bag</a></div></div>
+</div>
+
+<div class="link-cat">
+  <div class="link-cat-head"><div class="link-cat-icon travel">🗺️</div><div class="link-cat-name">Trip planning</div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.eurotunnel.com/uk/" target="_blank">Eurotunnel Le Shuttle</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.directferries.co.uk/" target="_blank">Direct Ferries</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.windy.com/" target="_blank">Windy.com</a><div class="link-desc">Weather forecasting</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://park4night.com/" target="_blank">Park4Night</a><div class="link-desc">Free / cheap camping spots</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.ioverlander.com/" target="_blank">iOverlander</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.hostelworld.com/" target="_blank">Hostelworld</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.mynrma.com.au/membership/idp" target="_blank">NRMA International Driving Permit</a></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://calimoto.com/" target="_blank">Calimoto</a><div class="link-desc">Curated motorcycle routes</div></div></div>
+  <div class="link-row"><div class="link-row-main"><a href="https://www.komoot.com/" target="_blank">Komoot</a></div></div>
 </div>
 
 </div>
